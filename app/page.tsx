@@ -2,17 +2,37 @@ import Link from 'next/link'
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-      <h1 className="text-5xl font-bold tracking-tight">Fog</h1>
-      <p className="mt-4 text-lg text-gray-600 max-w-sm">
-        Specialty coffee, brewed in the morning fog.
-      </p>
-      <Link
-        href="/order"
-        className="mt-8 bg-black text-white px-8 py-3 rounded font-medium"
-      >
-        Order Now
-      </Link>
+    <main className="min-h-screen bg-slate-950 text-white flex flex-col">
+
+      {/* Hero */}
+      <section className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+        {/* Subtle fog gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-800/40 via-transparent to-slate-950" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[120px]" />
+
+        <div className="relative z-10">
+          <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4">Specialty Coffee</p>
+          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6">Fog</h1>
+          <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10">
+            Brewed slow. Served warm. Found in the morning mist.
+          </p>
+          <Link
+            href="/order"
+            className="inline-block bg-white text-slate-950 px-10 py-4 rounded-full font-medium text-lg hover:bg-slate-200 transition-colors"
+          >
+            Order Now
+          </Link>
+        </div>
+      </section>
+
+      {/* Info bar */}
+      <footer className="border-t border-slate-800 py-8 px-6">
+        <div className="max-w-md mx-auto flex justify-between text-sm text-slate-500">
+          <span>Mon–Fri · 7am–3pm</span>
+          <span>12 Mist Lane</span>
+        </div>
+      </footer>
+
     </main>
   )
 }   
