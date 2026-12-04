@@ -14,7 +14,7 @@ export default function Home() {
           <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4">Specialty Coffee</p>
           <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6">Fog</h1>
           <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10">
-            Brewed slow. Served warm. Found in the morning mist.
+            Brewed slow. Served warm.
           </p>
           <Link
             href="/order"
@@ -28,11 +28,11 @@ export default function Home() {
       {/* Info bar */}
       <footer className="border-t border-slate-800 py-8 px-6">
         <div className="max-w-md mx-auto flex justify-between text-sm text-slate-500">
-          <span>Mon–Fri · 7am–3pm</span>
-          <span>12 Mist Lane</span>
+          <span>Mon–Sun · 7am–3pm</span>
+          <span>1 Woodpecker Cottage</span>
         </div>
       </footer>
 
     </main>
   )
-}   
+}  
