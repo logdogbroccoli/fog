@@ -13,6 +13,7 @@ export function MenuForm() {
   ])
   const [notes, setNotes] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [orderId, setOrderId] = useState<number | null>(null)   
 const [loading, setLoading] = useState(false)   
   async function handleSubmit(e: React.FormEvent) {
   e.preventDefault()
@@ -23,8 +24,22 @@ const [loading, setLoading] = useState(false)
       body: JSON.stringify({ name, items, notes }),
     })
     if (res.ok) setSubmitted(true)
-      setLoading(false)
+      async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault()
+  setLoading(true)
+  const res = await fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, items, notes }),
+  })
+  if (res.ok) {
+    const json = await res.json()
+    setOrderId(json.id)
+    setSubmitted(true)
   }
+  setLoading(false)
+}   
+     
 
   if (submitted) {
     return (
