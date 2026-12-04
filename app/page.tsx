@@ -14,9 +14,10 @@ export default function Home() {
           <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4"
            style={{ animation: 'fade-up 0.8s ease-out both' }}>
             Specialty Coffee</p>
-          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6">
-            style={{ animation: 'fade-up 0.8s ease-out 0.15s both' }}
-            Fog</h1>
+          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6"
+            style={{ animation: 'fade-up 0.8s ease-out 0.15s both' }}>
+            Fog
+            </h1>
           <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10">
             Brewed slow. Served warm.
           </p>
