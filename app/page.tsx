@@ -1,5 +1,15 @@
 import Link from 'next/link'
-import Image from 'next/image'   
+import Image from 'next/image'  
+const CURRENT_BEAN = {
+Producer: "Jose Gomez & Pablo Guerrero",
+Origin: "Colombia",
+Region: "Nariño",
+Variety: "Caturra",
+Altitude: "1900m",
+Process: "Fully Washed",
+Notes: "Strong milk chocolate, sticky caramel, juicy red fruit kick",
+Roaster: "Triple Co",
+}; 
 export default function Home() {
   return (
     <main className="min-h-screen bg-slate-950 text-white flex flex-col pt-16">
@@ -41,11 +51,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mb-10 p-5 bg-slate-800/30 border border-slate-700/50 rounded-xl">
+  <h2 className="text-xs tracking-[0.3em] uppercase text-slate-400 mb-3">Our Beans</h2>
+  <p className="text-sm text-slate-300 leading-relaxed">
+    <span className="font-medium text-white">This week:</span>{" "}
+    {CURRENT_BEAN.process} {CURRENT_BEAN.origin}, {CURRENT_BEAN.region}.{" "}
+    {CURRENT_BEAN.notes}. Roasted by {CURRENT_BEAN.roaster}, {CURRENT_BEAN.roasted.toLowerCase()}.
+  </p>
+</section>   
+
       <section className="py-8 px-6">
   <div className="max-w-md mx-auto text-center">
     <p className="text-xs tracking-[0.3em] uppercase text-slate-400 mb-2">This week</p>
     <p className="text-lg font-medium text-white">Spiced Fog Latte</p>
-    <p className="text-slate-400 text-sm mt-1">Cinnamon, steamed milk · £5.00</p>
+    <p className="text-slate-400 text-sm mt-1">Cinnamon, clove, steamed milk · £5.00</p>
   </div>
 </section>
 
