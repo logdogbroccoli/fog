@@ -13,13 +13,12 @@ export default function Home() {
   src="/hero.jpg"
   alt="Steaming cup of coffee"
   fill
-  className="object-cover"
   priority
+  className="object-cover"
 />   
   <div className="absolute inset-0 bg-slate-950/40" />
 </div>   
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[120px]"
-             style={{ animation: 'float 8s ease-in-out infinite' }} />
+      
 
         <div className="relative z-10">
           <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4"
