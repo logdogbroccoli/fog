@@ -36,6 +36,7 @@ export default function Dashboard() {
       .channel('orders')
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
         setOrders((prev) => [payload.new as Order, ...prev])
+            new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play()
       })
       .subscribe()
 
