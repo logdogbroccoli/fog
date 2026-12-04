@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} antialiased`}>
+      <body className={`${inter.className} antialiased text-white`}>
         <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
           <div className="max-w-4x1 mx-auto flex justify-between items-center px-6 py-4">
             <Link href="/" className="text-lg font-bold tracking-tighter text-white">Fog</Link>
