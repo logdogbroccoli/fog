@@ -8,7 +8,7 @@ export default function Home() {
       <section className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
         <div className="absolute inset-0">
   <img src="/hero.jpg" alt="" className="w-full h-full object-cover" />
-  <div className="absolute inset-0 bg-slate-950/60" />
+  <div className="absolute inset-0 bg-slate-950/40" />
 </div>   
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[120px]"
              style={{ animation: 'float 8s ease-in-out infinite' }} />
