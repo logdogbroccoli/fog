@@ -22,3 +22,8 @@ export default function RootLayout({
     </html>
   );
 }   
+export const metadata: Metadata = {
+  title: "Fog",
+  description: "Specialty coffee",
+  icons: { icon: "/favicon.png" },
+};   
