@@ -60,7 +60,7 @@ export default function Home() {
       <footer className="border-t border-slate-800 py-8 px-6">
         <div className="max-w-md mx-auto flex justify-between text-sm text-slate-400">
           <span>Mon–Sun · 7am–3pm</span>
-          <span>Woodpecker Cottage, Fordingbridge</span>
+          <a href="https://maps.app.goo.gl/cFikxDnAodbuSgBBA" target="_blank" className="hover:text-white transition">Directions</a>
         </div>
       </footer>
 
