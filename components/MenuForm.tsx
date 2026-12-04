@@ -13,15 +13,17 @@ export function MenuForm() {
   ])
   const [notes, setNotes] = useState('')
   const [submitted, setSubmitted] = useState(false)
-
+const [loading, setLoading] = useState(false)   
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    const res = await fetch('/api/orders', {
+  e.preventDefault()
+  setLoading(true)
+  const res = await fetch('/api/orders', {   
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, items, notes }),
     })
     if (res.ok) setSubmitted(true)
+      setLoading(false)
   }
 
   if (submitted) {
@@ -114,12 +116,9 @@ export function MenuForm() {
       />
 
       {/* Submit */}
-      <button
-        type="submit"
-        className="w-full bg-white text-slate-950 rounded-full py-4 font-medium text-lg hover:bg-slate-200 hover:scale-[1.02] hover:shadow-lg transition-all duration-300"
-      >
-        Place Order
-      </button>
+      <button type="submit" disabled={loading} className="w-full bg-white text-slate-950 rounded-full py-4 font-medium text-lg hover:bg-slate-200 hover:scale-[1.02] hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
+  {loading ? 'Sending...' : 'Place Order'}
+</button>   
 
     </form>
   )
