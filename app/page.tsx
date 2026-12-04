@@ -41,6 +41,14 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="py-8 px-6">
+  <div className="max-w-md mx-auto text-center">
+    <p className="text-xs tracking-[0.3em] uppercase text-slate-400 mb-2">This week</p>
+    <p className="text-lg font-medium text-white">Spiced Fog Latte</p>
+    <p className="text-slate-400 text-sm mt-1">Cinnamon, steamed milk · £5.00</p>
+  </div>
+</section>
+
       <section className="py-12 px-6">
   <div className="max-w-md mx-auto">
     <h2 className="text-xs tracking-[0.3em] uppercase text-slate-400 mb-4 text-center">Find us</h2>
