@@ -26,44 +26,39 @@ export default function Dashboard() {
   }, [])
 
   useEffect(() => {
-  if (sessionStorage.getItem('fog_auth') === '1') {
-    setAuthed(true)
-  }
-}, [])
+    if (!authed) return
 
-useEffect(() => {
-  if (!authed) return
-
-  supabase.from('orders').select('*').order('created_at', { ascending: false }).then(({ data }) => {
-    setOrders(data ?? [])
-  })
-
-  const channel = supabase
-    .channel('orders')
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
-      setOrders((prev) => [payload.new as Order, ...prev])
-      new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play()
+    supabase.from('orders').select('*').order('created_at', { ascending: false }).then(({ data }) => {
+      setOrders(data ?? [])
     })
-    .subscribe()
 
-  return () => { supabase.removeChannel(channel) }
-}, [authed])
+    const channel = supabase
+      .channel('orders')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
+        setOrders((prev) => [payload.new as Order, ...prev])
+        new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play()
+      })
+      .subscribe()
 
-useEffect(() => {
-  const unlock = () => {
-    new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play().catch(() => {})
+    return () => { supabase.removeChannel(channel) }
+  }, [authed])
+
+  useEffect(() => {
+    const unlock = () => {
+      new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play().catch(() => {})
+    }
+    window.addEventListener('click', unlock, { once: true })
+    return () => window.removeEventListener('click', unlock)
+  }, [])
+
+  function checkPw(e: React.FormEvent) {
+    e.preventDefault()
+    if (pw === PASSWORD) {
+      sessionStorage.setItem('fog_auth', '1')
+      setAuthed(true)
+    }
   }
-  window.addEventListener('click', unlock, { once: true })
-  return () => window.removeEventListener('click', unlock)
-}, [])
 
-function checkPw(e: React.FormEvent) {
-  e.preventDefault()
-  if (pw === PASSWORD) {
-    sessionStorage.setItem('fog_auth', '1')
-    setAuthed(true)
-  }
-}   
   if (!authed) {
     return (
       <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
@@ -98,12 +93,23 @@ function checkPw(e: React.FormEvent) {
       <div className="max-w-2xl mx-auto">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-2xl font-bold">Orders</h1>
-          <button
-            onClick={() => { sessionStorage.removeItem('fog_auth'); setAuthed(false) }}
-            className="text-slate-500 hover:text-white text-sm transition"
-          >
-            Log out
-          </button>
+          <div className="flex gap-4">
+            <button
+              onClick={async () => {
+                await supabase.from('orders').delete().neq('id', 0)
+                setOrders([])
+              }}
+              className="text-slate-500 hover:text-red-400 text-sm transition"
+            >
+              Clear All
+            </button>
+            <button
+              onClick={() => { sessionStorage.removeItem('fog_auth'); setAuthed(false) }}
+              className="text-slate-500 hover:text-white text-sm transition"
+            >
+              Log out
+            </button>
+          </div>
         </div>
         <div className="space-y-3">
           {orders.length === 0 && <p className="text-slate-500">No orders yet.</p>}
@@ -116,7 +122,7 @@ function checkPw(e: React.FormEvent) {
             >
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="font-bold">{order.name}</p>
+                  <p className="font-bold">#{order.id} — {order.name}</p>
                   <ul className="text-sm mt-1 text-slate-300">
                     {order.items.map((item, i) => (
                       <li key={i}>{item.drink} ({item.size}, {item.milk})</li>
