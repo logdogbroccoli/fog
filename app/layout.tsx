@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -23,6 +24,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
+        <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
+          <div className="max-w-md mx-auto flex justify-between items-center px-6 py-4">
+            <Link href="/" className="text-lg font-bold tracking-tighter">Fog</Link>
+            <nav className="flex gap-6 text-sm text-slate-400">
+              <Link href="/menu" className="hover:text-white transition">Menu</Link>
+              <Link href="/order" className="hover:text-white transition">Order</Link>
+            </nav>
+          </div>
+        </header>
         {children}
       </body>
     </html>
