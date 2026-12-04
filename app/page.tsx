@@ -38,7 +38,7 @@ export default function Home() {
       <footer className="border-t border-slate-800 py-8 px-6">
         <div className="max-w-md mx-auto flex justify-between text-sm text-slate-500">
           <span>Mon–Sun · 7am–3pm</span>
-          <span>1 Woodpecker Cottage</span>
+          <span>Woodpecker Cottage, Fordingbridge</span>
         </div>
       </footer>
 
