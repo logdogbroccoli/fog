@@ -41,9 +41,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="py-12 px-6">
+  <div className="max-w-md mx-auto">
+    <h2 className="text-xs tracking-[0.3em] uppercase text-slate-400 mb-4 text-center">Find us</h2>
+    <div className="rounded-xl overflow-hidden border border-slate-800">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d549.2942901967315!2d-1.797510860554928!3d50.92738187807444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48739135c349b8d5%3A0x3df761941b45848b!2sFordingbridge!5e1!3m2!1sen!2suk!4v1796405262535!5m2!1sen!2suk   "
+        className="w-full h-48 grayscale invert hue-rotate-180 contrast-90 opacity-80"
+        title="Fog location"
+        loading="lazy"
+      />
+    </div>
+    <p className="text-center text-slate-400 text-sm mt-3">Woodpecker Cottage, Fordingbridge</p>
+  </div>
+</section>   
+
       {/* Info bar */}
       <footer className="border-t border-slate-800 py-8 px-6">
-        <div className="max-w-md mx-auto flex justify-between text-sm text-slate-500">
+        <div className="max-w-md mx-auto flex justify-between text-sm text-slate-400">
           <span>Mon–Sun · 7am–3pm</span>
           <span>Woodpecker Cottage, Fordingbridge</span>
         </div>
