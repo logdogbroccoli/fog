@@ -2,29 +2,30 @@ import Link from 'next/link'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white flex flex-col">
+    <main className="min-h-screen bg-slate-950 text-white flex flex-col pt-16">
 
       {/* Hero */}
       <section className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-        {/* Subtle fog gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-800/40 via-transparent to-slate-950" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[120px]"
+             style={{ animation: 'float 8s ease-in-out infinite' }} />
 
         <div className="relative z-10">
           <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4"
-           style={{ animation: 'fade-up 0.8s ease-out both' }}>
-            Specialty Coffee</p>
-          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6"
-            style={{ animation: 'fade-up 0.8s ease-out 0.15s both' }}>
-            Fog
-            </h1>
-          <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10">
-            Brewed slow. Served warm.
+             style={{ animation: 'fade-up 0.8s ease-out both' }}>
+            Specialty Coffee
           </p>
-          <Link
-            href="/order"
-            className="inline-block bg-white text-slate-950 px-10 py-4 rounded-full font-medium text-lg hover:bg-slate-200 transition-colors"
-          >
+          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6"
+             style={{ animation: 'fade-up 0.8s ease-out 0.15s both' }}>
+            Fog
+          </h1>
+          <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10"
+             style={{ animation: 'fade-up 0.8s ease-out 0.3s both' }}>
+            Brewed slow. Served warm. Found in the morning mist.
+          </p>
+          <Link href="/order"
+            className="inline-block bg-white text-slate-950 px-10 py-4 rounded-full font-medium text-lg hover:bg-slate-200 hover:scale-105 hover:shadow-lg transition-all duration-300"
+            style={{ animation: 'fade-up 0.8s ease-out 0.45s both' }}>
             Order Now
           </Link>
         </div>
@@ -40,4 +41,4 @@ export default function Home() {
 
     </main>
   )
-}  
+}   
