@@ -13,38 +13,29 @@ export function MenuForm() {
   ])
   const [notes, setNotes] = useState('')
   const [submitted, setSubmitted] = useState(false)
-  const [orderId, setOrderId] = useState<number | null>(null)   
-const [loading, setLoading] = useState(false)   
+  const [orderId, setOrderId] = useState<number | null>(null)
+  const [loading, setLoading] = useState(false)
+
   async function handleSubmit(e: React.FormEvent) {
-  e.preventDefault()
-  setLoading(true)
-  const res = await fetch('/api/orders', {   
+    e.preventDefault()
+    setLoading(true)
+    const res = await fetch('/api/orders', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, items, notes }),
     })
-    if (res.ok) setSubmitted(true)
-      async function handleSubmit(e: React.FormEvent) {
-  e.preventDefault()
-  setLoading(true)
-  const res = await fetch('/api/orders', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, items, notes }),
-  })
-  if (res.ok) {
-    const json = await res.json()
-    setOrderId(json.id)
-    setSubmitted(true)
+    if (res.ok) {
+      const json = await res.json()
+      setOrderId(json.id)
+      setSubmitted(true)
+    }
+    setLoading(false)
   }
-  setLoading(false)
-}   
-     
 
   if (submitted) {
     return (
       <div className="text-center py-12">
-        <p className="text-2xl font-medium text-white mb-2">Order sent ✓</p>
+        <p className="text-5xl font-bold text-white mb-3">#{orderId}</p>
         <p className="text-slate-400">We'll have it ready when you arrive.</p>
       </div>
     )
@@ -53,7 +44,6 @@ const [loading, setLoading] = useState(false)
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
 
-      {/* Name */}
       <input
         placeholder="Your name"
         value={name}
@@ -62,7 +52,6 @@ const [loading, setLoading] = useState(false)
         className="w-full bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
       />
 
-      {/* Items */}
       {items.map((item, i) => (
         <div key={i} className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 space-y-3">
           <div className="flex gap-2">
@@ -112,7 +101,6 @@ const [loading, setLoading] = useState(false)
         </div>
       ))}
 
-      {/* Add drink */}
       <button
         type="button"
         onClick={() => setItems([...items, { drink: 'Espresso', size: 'Medium', milk: 'Whole' }])}
@@ -121,7 +109,6 @@ const [loading, setLoading] = useState(false)
         + Add another drink
       </button>
 
-      {/* Notes */}
       <textarea
         placeholder="Notes (optional)"
         value={notes}
@@ -130,11 +117,10 @@ const [loading, setLoading] = useState(false)
         rows={2}
       />
 
-      {/* Submit */}
       <button type="submit" disabled={loading} className="w-full bg-white text-slate-950 rounded-full py-4 font-medium text-lg hover:bg-slate-200 hover:scale-[1.02] hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
-  {loading ? 'Sending...' : 'Place Order'}
-</button>   
+        {loading ? 'Sending...' : 'Place Order'}
+      </button>
 
     </form>
   )
-}    
+}   
