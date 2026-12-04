@@ -24,6 +24,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased text-white`}>
+        <body className={`${inter.className} antialiased text-white`}>
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Fog",
+        "url": "https://fog.cafe",
+        "description": "Speciality coffee, pulled fresh.",
+      }),
+    }}
+  />
+  <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50"></header>
         <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
           <div className="max-w-4xl mx-auto flex justify-between items-center px-6 py-4">
             <Link href="/" className="text-lg font-bold tracking-tighter text-white">Fog</Link>
