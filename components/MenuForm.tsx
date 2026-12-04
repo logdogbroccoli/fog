@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const DRINKS = ['Espresso', 'Flat White', 'Latte', 'Americano', 'Cold Brew', 'Breakfast Tea', 'Chamomile Tea', 'Peppermint Tea']
+const DRINKS = ['Espresso', 'Flat White', 'Latte', 'Cortado', 'Tea', 'Americano', 'Cold Brew', 'Cappuccino', 'Mocha', 'Hot Chocolate', 'Chai Latte', 'Green Tea', 'Earl Grey', 'Masala Chai']
 const SIZES = ['Small', 'Medium', 'Large']
 const MILKS = ['Whole', 'Semi', 'Oat', 'Almond', 'None']
 
@@ -25,81 +25,102 @@ export function MenuForm() {
   }
 
   if (submitted) {
-    return <p className="text-green-600 font-medium">Order sent! We'll have it ready.</p>
+    return (
+      <div className="text-center py-12">
+        <p className="text-2xl font-medium text-white mb-2">Order sent ✓</p>
+        <p className="text-slate-400">We'll have it ready when you arrive.</p>
+      </div>
+    )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-6">
+
+      {/* Name */}
       <input
         placeholder="Your name"
         value={name}
         onChange={(e) => setName(e.target.value)}
         required
-        className="w-full border rounded p-2"
+        className="w-full bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
       />
 
+      {/* Items */}
       {items.map((item, i) => (
-        <div key={i} className="flex gap-2">
-          <select
-            value={item.drink}
-            onChange={(e) => {
-              const next = [...items]
-              next[i] = { ...item, drink: e.target.value }
-              setItems(next)
-            }}
-            className="flex-1 border rounded p-2"
-          >
-            {DRINKS.map((d) => <option key={d}>{d}</option>)}
-          </select>
-          <select
-            value={item.size}
-            onChange={(e) => {
-              const next = [...items]
-              next[i] = { ...item, size: e.target.value }
-              setItems(next)
-            }}
-            className="border rounded p-2"
-          >
-            {SIZES.map((s) => <option key={s}>{s}</option>)}
-          </select>
-          <select
-            value={item.milk}
-            onChange={(e) => {
-              const next = [...items]
-              next[i] = { ...item, milk: e.target.value }
-              setItems(next)
-            }}
-            className="border rounded p-2"
-          >
-            {MILKS.map((m) => <option key={m}>{m}</option>)}
-          </select>
-          {items.length > 1 && (
-            <button type="button" onClick={() => setItems(items.filter((_, j) => j !== i))}>
-              ×
-            </button>
-          )}
+        <div key={i} className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 space-y-3">
+          <div className="flex gap-2">
+            <select
+              value={item.drink}
+              onChange={(e) => {
+                const next = [...items]
+                next[i] = { ...item, drink: e.target.value }
+                setItems(next)
+              }}
+              className="flex-1 bg-slate-800 border border-slate-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-white/20"
+            >
+              {DRINKS.map((d) => <option key={d}>{d}</option>)}
+            </select>
+            <select
+              value={item.size}
+              onChange={(e) => {
+                const next = [...items]
+                next[i] = { ...item, size: e.target.value }
+                setItems(next)
+              }}
+              className="bg-slate-800 border border-slate-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-white/20"
+            >
+              {SIZES.map((s) => <option key={s}>{s}</option>)}
+            </select>
+            <select
+              value={item.milk}
+              onChange={(e) => {
+                const next = [...items]
+                next[i] = { ...item, milk: e.target.value }
+                setItems(next)
+              }}
+              className="bg-slate-800 border border-slate-700 rounded-lg p-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-white/20"
+            >
+              {MILKS.map((m) => <option key={m}>{m}</option>)}
+            </select>
+            {items.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setItems(items.filter((_, j) => j !== i))}
+                className="text-slate-500 hover:text-red-400 text-xl px-2 transition"
+              >
+                ×
+              </button>
+            )}
+          </div>
         </div>
       ))}
 
+      {/* Add drink */}
       <button
         type="button"
         onClick={() => setItems([...items, { drink: 'Espresso', size: 'Medium', milk: 'Whole' }])}
-        className="text-sm underline"
+        className="text-slate-400 hover:text-white text-sm underline underline-offset-4 transition"
       >
         + Add another drink
       </button>
 
+      {/* Notes */}
       <textarea
         placeholder="Notes (optional)"
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        className="w-full border rounded p-2"
+        className="w-full bg-slate-800/60 border border-slate-700 rounded-xl p-4 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-white/20 transition"
         rows={2}
       />
 
-      <button type="submit" className="w-full bg-black text-white rounded p-3 font-medium">
+      {/* Submit */}
+      <button
+        type="submit"
+        className="w-full bg-white text-slate-950 rounded-full py-4 font-medium text-lg hover:bg-slate-200 hover:scale-[1.02] hover:shadow-lg transition-all duration-300"
+      >
         Place Order
       </button>
+
     </form>
   )
-}   
+}    
