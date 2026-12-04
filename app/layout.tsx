@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Specialty coffee, brewed slow.",
   openGraph: {
     title: "Fog — Specialty Coffee",
-    description: "Brewed slow. Served warm. Order ahead.",
+    description: "Pulled fresh. Just made. Order ahead.",
     type: "website",
     images: [{ url: "https://fog.cafe/og-image.png" }],
   },

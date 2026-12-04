@@ -24,7 +24,7 @@ export default function Home() {
           </h1>
           <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10"
              style={{ animation: 'fade-up 0.8s ease-out 0.3s both' }}>
-            Pulled Fresh. Served warm.
+            Pulled fresh. Just made.
           </p>
           <Link href="/order"
             className="inline-block bg-white text-slate-950 px-10 py-4 rounded-full font-medium text-lg hover:bg-slate-200 hover:scale-105 hover:shadow-lg transition-all duration-300"
