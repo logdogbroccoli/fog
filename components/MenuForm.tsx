@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const DRINKS = ['Espresso', 'Flat White', 'Latte', 'Americano', 'Cold Brew', 'Cappuccino', 'Breakfast Tea', 'Peppermint Tea', 'Chamomile Tea', 'Earl Grey Tea']
+const DRINKS = ['Espresso', 'Flat White', 'Latte', 'Cortado', 'Mocha', 'Cold Brew', 'Iced Latte', 'Affogato', 'Breakfast Tea', 'Peppermint Tea', 'Chamomile Tea', 'Earl Grey Tea', 'Hot Chocolate', 'Chai Latte']
 const SIZES = ['Small', 'Medium', 'Large']
 const MILKS = ['Whole', 'Semi', 'Oat', 'Almond', 'None']
 
