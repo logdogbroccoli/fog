@@ -11,8 +11,12 @@ export default function Home() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-slate-700/10 rounded-full blur-[120px]" />
 
         <div className="relative z-10">
-          <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4">Specialty Coffee</p>
-          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6">Fog</h1>
+          <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4"
+           style={{ animation: 'fade-up 0.8s ease-out both' }}>
+            Specialty Coffee</p>
+          <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6">
+            style={{ animation: 'fade-up 0.8s ease-out 0.15s both' }}
+            Fog</h1>
           <p className="text-lg text-slate-400 max-w-sm mx-auto mb-10">
             Brewed slow. Served warm.
           </p>
