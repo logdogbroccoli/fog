@@ -73,7 +73,17 @@ export default function Dashboard() {
                     Mark Ready
                   </button>
                 )}
-                {order.status === 'ready' && <p className="text-green-700 text-sm font-medium">Ready</p>}
+                {order.status === 'ready' && (
+  <button
+    onClick={async () => {
+      await supabase.from('orders').delete().eq('id', order.id)
+      setOrders((prev) => prev.filter((o) => o.id !== order.id))
+    }}
+    className="mt-2 bg-gray-600 text-white text-sm rounded px-3 py-1"
+  >
+    Collected
+  </button>
+)}   
               </div>
             </div>
           </div>
