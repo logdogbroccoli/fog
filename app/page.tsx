@@ -16,7 +16,7 @@ export default function Home() {
         <div className="relative z-10">
           <p className="text-sm tracking-[0.4em] uppercase text-slate-400 mb-4"
              style={{ animation: 'fade-up 0.8s ease-out both' }}>
-            Specialty Coffee
+            Speciality Coffee
           </p>
           <h1 className="text-7xl sm:text-8xl font-bold tracking-tighter mb-6"
              style={{ animation: 'fade-up 0.8s ease-out 0.15s both' }}>
