@@ -7,9 +7,9 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Fog",
-  description: "Specialty coffee, brewed slow.",
+  description: "Speciality coffee, pulled fresh.",
   openGraph: {
-    title: "Fog — Specialty Coffee",
+    title: "Fog — Speciality Coffee",
     description: "Pulled fresh. Just made. Order ahead.",
     type: "website",
     images: [{ url: "https://fog.cafe/og-image.png" }],
@@ -24,23 +24,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} antialiased text-white`}>
-        <body className={`${inter.className} antialiased text-white`}>
-  <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Fog",
-        "url": "https://fog.cafe",
-        "description": "Speciality coffee, pulled fresh.",
-      }),
-    }}
-  />
-  <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50"></header>
-        <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: `{"@context":"https://schema.org","@type":"WebSite","name":"Fog","url":"https://fog.cafe","description":"Speciality coffee, pulled fresh."}` }} />
+        <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50 text-white">
           <div className="max-w-4xl mx-auto flex justify-between items-center px-6 py-4">
-            <Link href="/" className="text-lg font-bold tracking-tighter text-white">Fog</Link>
+            <Link href="/" className="text-lg font-bold tracking-tighter">Fog</Link>
             <nav className="flex gap-6 text-sm text-slate-400">
               <Link href="/menu" className="hover:text-white transition">Menu</Link>
               <Link href="/order" className="hover:text-white transition">Order</Link>
