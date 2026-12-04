@@ -5,7 +5,7 @@ export default function Home() {
     <main className="min-h-screen bg-slate-950 text-white flex flex-col pt-16">
 
       {/* Hero */}
-      <section className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+      <section className="min-h-[80vh] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
         <div className="absolute inset-0">
   import Image from 'next/image'
 
