@@ -26,31 +26,44 @@ export default function Dashboard() {
   }, [])
 
   useEffect(() => {
-    if (!authed) return
-
-    supabase.from('orders').select('*').order('created_at', { ascending: false }).then(({ data }) => {
-      setOrders(data ?? [])
-    })
-
-    const channel = supabase
-      .channel('orders')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
-        setOrders((prev) => [payload.new as Order, ...prev])
-            new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play()
-      })
-      .subscribe()
-
-    return () => { supabase.removeChannel(channel) }
-  }, [authed])
-
-  function checkPw(e: React.FormEvent) {
-    e.preventDefault()
-    if (pw === PASSWORD) {
-      sessionStorage.setItem('fog_auth', '1')
-      setAuthed(true)
-    }
+  if (sessionStorage.getItem('fog_auth') === '1') {
+    setAuthed(true)
   }
+}, [])
 
+useEffect(() => {
+  if (!authed) return
+
+  supabase.from('orders').select('*').order('created_at', { ascending: false }).then(({ data }) => {
+    setOrders(data ?? [])
+  })
+
+  const channel = supabase
+    .channel('orders')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
+      setOrders((prev) => [payload.new as Order, ...prev])
+      new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play()
+    })
+    .subscribe()
+
+  return () => { supabase.removeChannel(channel) }
+}, [authed])
+
+useEffect(() => {
+  const unlock = () => {
+    new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAABBGBguyfHh//hwp3D0i5rL').play().catch(() => {})
+  }
+  window.addEventListener('click', unlock, { once: true })
+  return () => window.removeEventListener('click', unlock)
+}, [])
+
+function checkPw(e: React.FormEvent) {
+  e.preventDefault()
+  if (pw === PASSWORD) {
+    sessionStorage.setItem('fog_auth', '1')
+    setAuthed(true)
+  }
+}   
   if (!authed) {
     return (
       <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
