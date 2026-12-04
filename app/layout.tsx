@@ -26,7 +26,7 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased`}>
         <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
           <div className="max-w-4x1 mx-auto flex justify-between items-center px-6 py-4">
-            <Link href="/" className="text-lg font-bold tracking-tighter">Fog</Link>
+            <Link href="/" className="text-lg font-bold tracking-tighter text-white">Fog</Link>
             <nav className="flex gap-6 text-sm text-slate-400">
               <Link href="/menu" className="hover:text-white transition">Menu</Link>
               <Link href="/order" className="hover:text-white transition">Order</Link>
