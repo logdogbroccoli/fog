@@ -92,7 +92,7 @@ export function MenuForm() {
               <button
                 type="button"
                 onClick={() => setItems(items.filter((_, j) => j !== i))}
-                className="text-slate-500 hover:text-red-400 text-xl px-2 transition"
+                className=" hover:text-red-400 text-xl px-2 transition"
               >
                 ×
               </button>
