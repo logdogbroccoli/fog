@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Fog — Specialty Coffee",
     description: "Brewed slow. Served warm. Order ahead.",
     type: "website",
-    images: [{ url: "/og-image.png" }],
+    images: [{ url: "https://fog.cafe/og-image.png" }],
   },
 };
 
