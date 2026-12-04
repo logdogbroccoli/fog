@@ -7,7 +7,7 @@ const CURRENT_BEAN = {
   region: "Nariño",
   variety: "Caturra",
   altitude: "1900m",
-  process: "Fully Washed",
+  process: "Fully washed",
   notes: "Strong milk chocolate, sticky caramel, juicy red fruit kick",
   roaster: "Triple Co",
 };
@@ -56,7 +56,7 @@ export default function Home() {
           <h2 className="text-xs tracking-[0.3em] uppercase text-slate-400 mb-3">Our Beans</h2>
           <p className="text-sm text-slate-300 leading-relaxed">
             <span className="font-medium text-white">This week:</span>{" "}
-            {CURRENT_BEAN.process} {CURRENT_BEAN.origin}, {CURRENT_BEAN.region} ({CURRENT_BEAN.variety}, {CURRENT_BEAN.altitude}).{" "}
+            {CURRENT_BEAN.process}. {CURRENT_BEAN.origin}, {CURRENT_BEAN.region} ({CURRENT_BEAN.variety}, {CURRENT_BEAN.altitude}).{" "}
             {CURRENT_BEAN.notes}. Roasted by {CURRENT_BEAN.roaster}.
           </p>
           <p className="text-xs text-slate-400 mt-2">
