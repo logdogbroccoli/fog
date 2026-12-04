@@ -108,7 +108,15 @@ export function MenuForm() {
       >
         + Add another drink
       </button>
-
+{/* Order summary */}
+<div className="bg-slate-800/30 border border-slate-700/50 rounded-xl p-4">
+  <p className="text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Your order</p>
+  <ul className="text-sm text-slate-300 space-y-1">
+    {items.map((item, i) => (
+      <li key={i}>{item.drink} — {item.size}, {item.milk}</li>
+    ))}
+  </ul>
+</div>   
       <textarea
         placeholder="Notes (optional)"
         value={notes}
