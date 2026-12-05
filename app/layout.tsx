@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Fog",
-  description: "Speciality coffee, pulled fresh.",
+  description: "Speciality coffee shop in Fordingbridge. Pulled fresh, served warm. Order ahead at fog.cafe.",
   manifest: "/manifest.json",
   themeColor: "#020617",
   openGraph: {

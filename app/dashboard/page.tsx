@@ -99,20 +99,20 @@ export default function Dashboard() {
                 await supabase.from('orders').delete().neq('id', 0)
                 setOrders([])
               }}
-              className="text-slate-500 hover:text-red-400 text-sm transition"
+              className="text-slate-400 hover:text-red-400 text-sm transition"
             >
               Clear All
             </button>
             <button
               onClick={() => { sessionStorage.removeItem('fog_auth'); setAuthed(false) }}
-              className="text-slate-500 hover:text-white text-sm transition"
+              className="text-slate-400 hover:text-white text-sm transition"
             >
               Log out
             </button>
           </div>
         </div>
         <div className="space-y-3">
-          {orders.length === 0 && <p className="text-slate-500">No orders yet.</p>}
+          {orders.length === 0 && <p className="text-slate-400">No orders yet.</p>}
           {orders.map((order) => (
             <div
               key={order.id}
@@ -128,10 +128,10 @@ export default function Dashboard() {
                       <li key={i}>{item.drink} ({item.size}, {item.milk})</li>
                     ))}
                   </ul>
-                  {order.notes && <p className="text-sm text-slate-500 mt-1">"{order.notes}"</p>}
+                  {order.notes && <p className="text-sm text-slate-400 mt-1">"{order.notes}"</p>}
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     {new Date(order.created_at).toLocaleTimeString()}
                   </p>
                   {order.status === 'new' && (
